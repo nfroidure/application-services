@@ -13,6 +13,17 @@ import { type LogService } from 'common-services/services/log.js';
 import { type BaseAppEnv, type ProcessEnvConfig } from './ENV.js';
 import { unwrap } from 'zresult';
 
+export interface AppConfigErrorRegistry {
+  /**
+   * Thrown when the configuration file cannot be loaded.
+   */
+  E_NO_CONFIG: [configPath: string];
+}
+declare module 'yerror' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface YErrorRegistry extends AppConfigErrorRegistry {}
+}
+
 /* Architecture Note #1.4: `APP_CONFIG`
 
 The `APP_CONFIG` service allows to manage a typed application

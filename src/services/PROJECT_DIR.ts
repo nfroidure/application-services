@@ -4,6 +4,18 @@ import { YError } from 'yerror';
 import { noop } from 'common-services/libs/utils.js';
 import { type LogService } from 'common-services/services/log.js';
 
+
+export interface ProjectDirErrorRegistry {
+    /**
+     * Thrown when the project directory cannot be found.
+     */
+    E_NO_PROJECT_DIR: [];
+}
+declare module 'yerror' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface YErrorRegistry extends ProjectDirErrorRegistry {}
+}
+
 /* Architecture Note #1.2: `PROJECT_DIR`
 
 A service to determine the directory of the NodeJS project

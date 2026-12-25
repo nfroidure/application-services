@@ -18,6 +18,31 @@ export enum NodeEnv {
   Production = 'production',
 }
 
+export interface EnvErrorRegistry {
+  /**
+   * Thrown when a secret file is not found.
+   */
+  E_SECRET_FILE_NOT_FOUND: [
+    envVarName: string,
+    givenFilePath: string,
+    resolvedFilePath: string,
+  ];
+
+  /**
+   * Thrown when an attempt is made to change NODE_ENV via environment files.
+   */
+  E_BAD_ENV: [currentNodeEnv: string, expectedNodeEnv: string];
+
+  /**
+   * Thrown when NODE_ENV contains a non-standard value.
+   */
+  E_BAD_NODE_ENV: [nodeEnv: string, validNodeEnvs: readonly string[]];
+}
+declare module 'yerror' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface YErrorRegistry extends EnvErrorRegistry {}
+}
+
 /* Architecture Note #1.6: `APP_ENV`
 
 This is up to you to provide the `APP_ENV` service and its

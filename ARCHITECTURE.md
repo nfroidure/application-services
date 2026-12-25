@@ -86,7 +86,7 @@ A simple service to enclose the NodeJS `process.env`
 A service to determine the directory of the NodeJS project
  currently running.
 
-[See in context](./src/services/PROJECT_DIR.ts#L7-L11)
+[See in context](./src/services/PROJECT_DIR.ts#L19-L23)
 
 
 
@@ -95,7 +95,7 @@ A service to determine the directory of the NodeJS project
 The `ENV` service adds a layer of configuration over just using
  node's `process.env` value.
 
-[See in context](./src/services/ENV.ts#L55-L59)
+[See in context](./src/services/ENV.ts#L80-L84)
 
 
 
@@ -107,7 +107,7 @@ Per default, we take the process environment as is
  env by setting the `ISOLATED_ENV` environment variable
  to anything different of 0 or FALSE (case insensitive).
 
-[See in context](./src/services/ENV.ts#L129-L135)
+[See in context](./src/services/ENV.ts#L154-L160)
 
 
 
@@ -117,7 +117,7 @@ You may want to set some env vars depending on the
  `NODE_ENV`. We use `dotenv` to provide your such
  ability.
 
-[See in context](./src/services/ENV.ts#L167-L172)
+[See in context](./src/services/ENV.ts#L192-L197)
 
 
 
@@ -126,7 +126,7 @@ You may want to set some env vars depending on the
 You may need to keep some secrets out of your Git
  history fo each deployment targets too.
 
-[See in context](./src/services/ENV.ts#L175-L178)
+[See in context](./src/services/ENV.ts#L200-L203)
 
 
 
@@ -139,7 +139,7 @@ The final environment is composed from the different sources
 - the process ENV (so that one can override values by
    adding environment variables).
 
-[See in context](./src/services/ENV.ts#L181-L188)
+[See in context](./src/services/ENV.ts#L206-L213)
 
 
 
@@ -149,7 +149,7 @@ The `APP_CONFIG` service allows to manage a typed application
  configuration by selectively loading the configuration file
  according to the `APP_ENV` environment variable.
 
-[See in context](./src/services/APP_CONFIG.ts#L16-L21)
+[See in context](./src/services/APP_CONFIG.ts#L27-L32)
 
 
 
@@ -223,7 +223,7 @@ const APP_ENV = extractAppEnv<AppEnv>(env.APP_ENV, APP_ENVS);
 Note that we made an utility function to help you extracting
  that value.
 
-[See in context](./src/services/ENV.ts#L21-L41)
+[See in context](./src/services/ENV.ts#L46-L66)
 
 
 
