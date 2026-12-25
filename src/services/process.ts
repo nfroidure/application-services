@@ -4,12 +4,11 @@ import {
   autoProvider,
   singleton,
   location,
-  type FatalErrorService,
-  type Knifecycle,
   type ServiceProperties,
-} from 'knifecycle';
-import { noop } from 'common-services';
-import { type LogService } from 'common-services';
+} from 'knifecycle/util.js';
+import { type FatalErrorService, type Knifecycle } from 'knifecycle';
+import { noop } from 'common-services/libs/utils.js';
+import { type LogService } from 'common-services/services/log.js';
 import { type AppEnvVars, type BaseAppEnv } from './ENV.js';
 
 /* Architecture Note #1.5: Process

@@ -1,4 +1,4 @@
-import { autoService, singleton, location } from 'knifecycle';
+import { autoService, singleton, location } from 'knifecycle/util.js';
 import { type LogService, type TimeService, noop } from 'common-services';
 
 /* Architecture Note #1.7: Time mock

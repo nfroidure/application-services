@@ -3,7 +3,9 @@ import { YError } from 'yerror';
 import initAppConfig from './APP_CONFIG.js';
 import { NodeEnv } from './ENV.js';
 import { type AppConfig } from './APP_CONFIG.js';
-import { type ImporterService, type LogService } from 'common-services';
+import { type ImporterService } from 'common-services/services/importer.js';
+import { type LogService } from 'common-services/services/log.js';
+import { fail, ok } from 'zresult';
 
 describe('initAppConfig', () => {
   const log = jest.fn<LogService>();
@@ -15,13 +17,13 @@ describe('initAppConfig', () => {
   });
 
   it('should work with existing configs', async () => {
-    importer.mockResolvedValueOnce({
+    importer.mockResolvedValueOnce(ok({
       default: {
         BASE_ENV: {
           NODE_ENV: NodeEnv.Test,
         },
       },
-    });
+    }));
 
     const APP_CONFIG = await initAppConfig({
       APP_ENV: 'local',
@@ -61,9 +63,7 @@ describe('initAppConfig', () => {
   });
 
   it('should fail with non-existing file', async () => {
-    importer.mockImplementationOnce(() => {
-      throw new Error('EEXISTS');
-    });
+    importer.mockResolvedValueOnce(fail('E_RUNTIME_IMPORT_FAILURE', ['path']));
 
     try {
       await initAppConfig({

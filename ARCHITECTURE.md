@@ -149,7 +149,7 @@ The `APP_CONFIG` service allows to manage a typed application
  configuration by selectively loading the configuration file
  according to the `APP_ENV` environment variable.
 
-[See in context](./src/services/APP_CONFIG.ts#L14-L19)
+[See in context](./src/services/APP_CONFIG.ts#L16-L21)
 
 
 
@@ -160,7 +160,7 @@ The `process` service takes care of the process status.
 It returns nothing and should be injected only for its
  side effects.
 
-[See in context](./src/services/process.ts#L15-L20)
+[See in context](./src/services/process.ts#L14-L19)
 
 
 
@@ -168,7 +168,7 @@ It returns nothing and should be injected only for its
 
 It also set the process name with the actual NODE_ENV.
 
-[See in context](./src/services/process.ts#L80-L83)
+[See in context](./src/services/process.ts#L79-L82)
 
 
 
@@ -179,7 +179,7 @@ It also handle SIGINT and SIGTERM signals to allow to
  to handle can be customized by injecting the `SIGNALS`
  optional dependencies.
 
-[See in context](./src/services/process.ts#L88-L94)
+[See in context](./src/services/process.ts#L87-L93)
 
 
 
@@ -188,7 +188,7 @@ It also handle SIGINT and SIGTERM signals to allow to
 If an error occurs it attempts to gracefully exit
 to give it a chance to finish properly.
 
-[See in context](./src/services/process.ts#L99-L103)
+[See in context](./src/services/process.ts#L98-L102)
 
 
 
@@ -198,7 +198,7 @@ If an uncaught exception occurs it also attempts to
  gracefully exit since a process should never be kept
  alive when an uncaught exception is raised.
 
-[See in context](./src/services/process.ts#L110-L115)
+[See in context](./src/services/process.ts#L109-L114)
 
 
 

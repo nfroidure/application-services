@@ -7,10 +7,10 @@ import {
   singleton,
   location,
   type ServiceProperties,
-} from 'knifecycle';
-import { noop } from 'common-services';
+} from 'knifecycle/util.js';
+import { noop } from 'common-services/libs/utils.js';
 import { YError, printStackTrace } from 'yerror';
-import { type LogService } from 'common-services';
+import { type LogService } from 'common-services/services/log.js';
 
 export enum NodeEnv {
   Test = 'test',

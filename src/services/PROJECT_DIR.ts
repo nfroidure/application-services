@@ -1,8 +1,8 @@
 import { packageDirectory } from 'package-directory';
-import { name, autoService, singleton, location } from 'knifecycle';
+import { name, autoService, singleton, location } from 'knifecycle/util.js';
 import { YError } from 'yerror';
-import { noop } from 'common-services';
-import { type LogService } from 'common-services';
+import { noop } from 'common-services/libs/utils.js';
+import { type LogService } from 'common-services/services/log.js';
 
 /* Architecture Note #1.2: `PROJECT_DIR`
 

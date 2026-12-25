@@ -5,11 +5,13 @@ import {
   name,
   location,
   type ServiceProperties,
-} from 'knifecycle';
-import { noop } from 'common-services';
+} from 'knifecycle/util.js';
+import { noop } from 'common-services/libs/utils.js';
 import { printStackTrace, YError } from 'yerror';
-import { type ImporterService, type LogService } from 'common-services';
+import { type ImporterService } from 'common-services/services/importer.js';
+import { type LogService } from 'common-services/services/log.js';
 import { type BaseAppEnv, type ProcessEnvConfig } from './ENV.js';
+import { unwrap } from 'zresult';
 
 /* Architecture Note #1.4: `APP_CONFIG`
 
@@ -60,7 +62,7 @@ async function initAppConfig<T extends BaseAppEnv>({
   log('warning', `⚡ - Loading configurations from "${configPath}".`);
 
   try {
-    return (await importer(configPath)).default;
+    return unwrap(await importer(configPath)).default;
   } catch (err) {
     log('warning', `☢ - Could not load configuration file "${configPath}".`);
     log('debug-stack', printStackTrace(err as Error));

@@ -1,5 +1,5 @@
 import { env } from 'node:process';
-import { service, location } from 'knifecycle';
+import { service, location } from 'knifecycle/util.js';
 import { type AppEnvVars } from './ENV.js';
 
 /* Architecture Note #1.1: `PROCESS_ENV`
