@@ -1,3 +1,5 @@
+## [10.0.0](https://github.com/nfroidure/application-services/compare/v9.2.0...v10.0.0) (2026-12-25)
+
 ## [9.2.0](https://github.com/nfroidure/application-services/compare/v9.1.0...v9.2.0) (2026-08-24)
 
 ### Bug Fixes
